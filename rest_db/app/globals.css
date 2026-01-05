@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 2%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 45 65% 52%;
+    --primary-foreground: 0 0% 2%;
+    --secondary: 45 50% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 45 65% 52%;
+    --accent-foreground: 0 0% 2%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 45 65% 52%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-[#050505] text-foreground font-sans;
+    position: relative;
+    min-height: 100vh;
+  }
+  
+  /* Background image with overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('/restaurant-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    z-index: -2;
+    pointer-events: none;
+  }
+  
+  /* Dark overlay for better text readability */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(5, 5, 5, 0.5);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .glass-effect {
+    @apply bg-black/60 backdrop-blur-lg border border-[#D4AF37]/30;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(12px);
+  }
+  
+  .gold-gradient {
+    @apply bg-gradient-to-r from-[#D4AF37] via-[#C5A059] to-[#D4AF37];
+  }
+  
+  .gold-border {
+    @apply border-2 border-[#D4AF37] hover:border-[#C5A059] transition-colors;
+  }
+  
+  .text-gold {
+    @apply text-[#D4AF37];
+  }
+}
+
