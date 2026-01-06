@@ -43,7 +43,21 @@ cd restaurant_reservation
 
 ---
 
-### Adım 2: MySQL Veritabanını Kurun
+### Adım 2: İlk Kurulum (Otomatik) ⚡
+
+**En kolay yöntem - setup.sh scriptini kullanın:**
+
+```bash
+cd /path/to/restaurant_reservation/rest_db
+./setup.sh
+```
+
+Bu script otomatik olarak:
+- ✅ MySQL veritabanını kurar
+- ✅ Bağımlılıkları yükler
+- ✅ `.env.local` dosyasını kontrol eder
+
+**Manuel kurulum isterseniz:**
 
 1. **MySQL Server'ın çalıştığından emin olun:**
    ```bash
@@ -56,7 +70,7 @@ cd restaurant_reservation
 
 2. **Veritabanını import edin:**
    ```bash
-   cd /path/to/restaurant_reservation
+   cd /path/to/restaurant_reservation/rest_db
    mysql -u root -p < database.sql
    ```
    
@@ -83,30 +97,27 @@ Bu işlem birkaç dakika sürebilir. Tüm paketler `node_modules` klasörüne y�
 
 ---
 
-### Adım 4: Environment Variables (Çevre Değişkenleri) Ayarlayın
+### Adım 4: Environment Variables (Çevre Değişkenleri) Kontrolü
+
+**`.env.local` dosyası zaten repository'de mevcut!** 
+
+Eğer dosya yoksa veya değiştirmek isterseniz:
 
 1. **`.env.local` dosyası oluşturun:**
    
-   Proje kök dizininde (restaurant_reservation klasörü içinde) `.env.local` adında bir dosya oluşturun.
+   Proje kök dizininde (rest_db klasörü içinde) `.env.local` adında bir dosya oluşturun.
 
 2. **Dosya içeriği:**
-   
-   Aşağıdaki bilgileri kendi MySQL ayarlarınıza göre düzenleyin:
    
    ```env
    DB_HOST=localhost
    DB_PORT=3306
    DB_USER=root
-   DB_PASSWORD=your_mysql_password
+   DB_PASSWORD="A.19802002a"
    DB_NAME=restaurantdb
    ```
    
-   **Önemli:** 
-   - `your_mysql_password` yerine gerçek MySQL root şifrenizi yazın
-   - Şifrede özel karakterler varsa tırnak içine alabilirsiniz: `DB_PASSWORD="your@password"`
-   - Dosya adı tam olarak `.env.local` olmalı (başında nokta var)
-
-3. **Dosyayı kaydedin**
+   **Not:** Şifre zaten dosyada mevcut, değiştirmenize gerek yok.
 
 ---
 
@@ -220,7 +231,8 @@ restaurant_reservation/
 ├── lib/                   # Utilities & database connection
 ├── public/                # Static files (images)
 ├── database.sql           # MySQL database schema
-├── .env.local             # Environment variables (oluşturmanız gerekir)
+├── setup.sh               # İlk kurulum scripti (otomatik)
+├── .env.local             # Environment variables (repository'de mevcut)
 ├── package.json           # Dependencies
 └── README.md              # Proje dokümantasyonu
 ```
@@ -229,15 +241,34 @@ restaurant_reservation/
 
 ## 🎯 Hızlı Başlangıç Özeti
 
+### Yöntem 1: Otomatik Kurulum (Önerilen) ⚡
+
 ```bash
 # 1. Projeyi klonlayın
 git clone https://github.com/aleynakiran/restaurant_reservation.git
-cd restaurant_reservation
+cd restaurant_reservation/rest_db
+
+# 2. İlk kurulum scriptini çalıştırın (sadece ilk seferinde)
+./setup.sh
+
+# 3. Sunucuyu başlatın
+npm run dev
+
+# 4. Tarayıcıda açın
+# http://localhost:3000 (veya terminal'de gösterilen port)
+```
+
+### Yöntem 2: Manuel Kurulum
+
+```bash
+# 1. Projeyi klonlayın
+git clone https://github.com/aleynakiran/restaurant_reservation.git
+cd restaurant_reservation/rest_db
 
 # 2. Veritabanını import edin
 mysql -u root -p < database.sql
 
-# 3. .env.local dosyası oluşturun (yukarıdaki içerikle)
+# 3. .env.local dosyası zaten mevcut (repository'de)
 
 # 4. Bağımlılıkları yükleyin
 npm install

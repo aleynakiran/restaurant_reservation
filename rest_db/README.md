@@ -35,35 +35,48 @@ The reservation form maps directly to your SQL database schema:
 - npm or yarn package manager
 - MySQL server installed and running
 
-### Installation
+### Quick Start (İlk Kurulum)
+
+**Sadece ilk seferinde çalıştırın:**
+```bash
+./setup.sh
+```
+
+Bu script otomatik olarak:
+- ✅ MySQL veritabanını kurar
+- ✅ Bağımlılıkları yükler (`npm install`)
+- ✅ `.env.local` dosyasını kontrol eder
+
+### Running the Application
+
+**Projeyi başlatmak için:**
+```bash
+npm run dev
+```
+
+**Tarayıcıda açın:**
+- [http://localhost:3000](http://localhost:3000) (veya terminal'de gösterilen port)
+
+### Manual Installation (Alternatif)
+
+Eğer `setup.sh` kullanmak istemiyorsanız:
 
 1. **Set up the database:**
    ```bash
-   # Import the database schema
    mysql -u root -p < database.sql
    ```
-   Or use MySQL Workbench/phpMyAdmin to import `database.sql`
 
 2. **Install dependencies:**
    ```bash
    npm install
    ```
 
-3. **Create `.env.local` file** (see `ENV_SETUP.md` for details):
-   ```env
-   DB_HOST=localhost
-   DB_PORT=3306
-   DB_USER=root
-   DB_PASSWORD=your_password
-   DB_NAME=restaurantdb
-   ```
+3. **`.env.local` file is already included** in the repository with the database credentials configured. No additional setup needed!
 
 4. **Run the development server:**
    ```bash
    npm run dev
    ```
-
-5. **Open [http://localhost:3000](http://localhost:3000)** (or the port shown in terminal) in your browser
 
 ## 📁 Project Structure
 
@@ -90,7 +103,8 @@ rest_db/
 │   ├── data.ts             # Mock data (fallback)
 │   └── utils.ts            # Utility functions
 ├── database.sql            # MySQL database schema
-├── .env.local              # Database credentials (create this)
+├── setup.sh                # İlk kurulum scripti
+├── .env.local              # Database credentials (included in repository)
 └── package.json
 ```
 
@@ -105,14 +119,7 @@ The application is now fully integrated with MySQL database! All API routes are 
    npm install
    ```
 
-2. **Create `.env.local` file** in the root directory:
-   ```env
-   DB_HOST=localhost
-   DB_PORT=3306
-   DB_USER=root
-   DB_PASSWORD=your_password
-   DB_NAME=restaurantdb
-   ```
+2. **`.env.local` file is already included** in the repository with the database credentials configured. No additional setup needed!
 
 3. **Make sure your MySQL database is running** and the `restaurantdb` database exists with all tables from `restaurant_database.sql`
 
